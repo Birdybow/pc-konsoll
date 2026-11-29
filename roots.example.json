@@ -1,0 +1,14 @@
+{
+  "roots": [
+    {
+      "id": "projects",
+      "label": "Prosjekter",
+      "path": "C:\\Projects"
+    },
+    {
+      "id": "notes",
+      "label": "Notater",
+      "path": "C:\\Notes"
+    }
+  ]
+}

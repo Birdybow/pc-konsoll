@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <title>PC Konsoll</title>
+  <link rel="stylesheet" href="/vendor/xterm.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Laster -->
+  <main id="view-loading" class="view centered">
+    <div class="card compact">
+      <div class="brand">PC Konsoll</div>
+      <div class="muted">Kobler til PC-en …</div>
+    </div>
+  </main>
+
+  <!-- Paringsskjerm -->
+  <main id="view-pair" class="view centered" hidden>
+    <div class="card">
+      <div class="brand">PC Konsoll · Paring</div>
+      <h1>Koble til denne enheten</h1>
+      <p class="muted">
+        Kjør <code>npm run pair</code> i prosjektmappen på PC-en for å få en engangskode (gyldig i 10 min).
+      </p>
+      <form id="pair-form" class="stack">
+        <label class="field">
+          <span>Engangskode</span>
+          <input id="pair-code" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required placeholder="Lim inn paringskode">
+        </label>
+        <label class="field">
+          <span>Navn på enhet</span>
+          <input id="pair-label" type="text" maxlength="60" value="Mobil" placeholder="F.eks. Pixel 8 Pro">
+        </label>
+        <button id="pair-submit" type="submit" class="btn btn-primary">Koble til</button>
+        <div id="pair-error" class="error-box" hidden></div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Hovedskjerm: Aktive økter + Mappevelger -->
+  <main id="view-home" class="view home-layout" hidden>
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="dot ok" aria-hidden="true"></span>
+        <span class="title">PC Konsoll</span>
+      </div>
+      <div class="topbar-right">
+        <a id="vekk-link" class="chip-btn" href="#" target="_blank" rel="noopener" hidden>Vekk PC</a>
+        <button id="refresh-btn" type="button" class="chip-btn">Oppdater</button>
+        <button id="logout-btn" type="button" class="chip-btn danger">Koble fra</button>
+      </div>
+    </header>
+
+    <div class="home-scroll">
+      <div id="home-error" class="error-box" hidden></div>
+
+      <!-- Aktive økter -->
+      <section id="sessions-section" class="section" hidden>
+        <div class="section-head">
+          <h2>Aktive konsolløkter</h2>
+          <span id="sessions-count" class="badge">0</span>
+        </div>
+        <div id="sessions-list" class="session-list"></div>
+      </section>
+
+      <!-- Ny konsoll -->
+      <section class="section">
+        <div class="section-head">
+          <h2>Start ny konsoll</h2>
+        </div>
+
+        <div id="root-tabs" class="root-tabs" role="tablist"></div>
+
+        <div class="search-row">
+          <input id="folder-filter" type="search" autocomplete="off" placeholder="Filtrer mapper …">
+        </div>
+
+        <div id="folder-list" class="folder-list"></div>
+      </section>
+
+      <footer class="home-footer">
+        <span id="device-info" class="muted"></span>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Konsollskjerm -->
+  <main id="view-term" class="view term-layout" hidden>
+    <header class="term-bar">
+      <button id="term-back" type="button" class="icon-btn" title="Tilbake til mapper">← Mapper</button>
+      <div class="term-meta">
+        <span id="ws-dot" class="dot warn" aria-hidden="true"></span>
+        <span id="term-title" class="term-title">Konsoll</span>
+      </div>
+      <div class="term-actions">
+        <button id="term-pc" type="button" class="icon-btn" title="Vis denne økten i konsollvindu på PC-skjermen">PC</button>
+        <button id="font-dec" type="button" class="icon-btn" title="Mindre skrift">A-</button>
+        <button id="font-inc" type="button" class="icon-btn" title="Større skrift">A+</button>
+        <button id="term-kill" type="button" class="icon-btn danger" title="Lukk økten">✕</button>
+      </div>
+    </header>
+
+    <div id="term-banner" class="term-banner" hidden></div>
+
+    <div id="term-wrap" class="term-wrap">
+      <div id="term-container" class="term-container"></div>
+    </div>
+
+    <div class="keybar" role="toolbar" aria-label="Hurtigtaster">
+      <button type="button" class="key-btn" data-seq="ESC">Esc</button>
+      <button type="button" class="key-btn" data-seq="TAB">Tab</button>
+      <button type="button" class="key-btn" data-seq="UP">↑</button>
+      <button type="button" class="key-btn" data-seq="DOWN">↓</button>
+      <button type="button" class="key-btn" data-seq="LEFT">←</button>
+      <button type="button" class="key-btn" data-seq="RIGHT">→</button>
+      <button type="button" class="key-btn warn" data-seq="CTRL_C">Ctrl+C</button>
+      <button type="button" class="key-btn" data-seq="CTRL_D">Ctrl+D</button>
+      <button type="button" class="key-btn accent" data-seq="ENTER">Enter</button>
+    </div>
+
+    <form id="prompt-form" class="promptbar">
+      <textarea
+        id="prompt-input"
+        rows="1"
+        placeholder="Skriv / dikter tekst (f.eks. agy eller prompt) …"
+        autocomplete="on"
+        autocorrect="on"
+      ></textarea>
+      <button id="prompt-send" type="submit" class="send-btn">Send</button>
+    </form>
+  </main>
+
+  <script src="/vendor/xterm.js"></script>
+  <script src="/vendor/addon-fit.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f14">
+  <title>PC Konsoll — PC-en sover</title>
+  <style>
+    :root { --bg:#0b0f14; --card:#131a23; --fg:#e8eef5; --mut:#8b98a8; --acc:#e0a63a; --off:#c0605a; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100dvh; display: flex; align-items: center; justify-content: center;
+      background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, sans-serif;
+      padding: 20px; text-align: center;
+    }
+    .card {
+      width: 100%; max-width: 360px; background: var(--card); border: 1px solid #243040;
+      border-radius: 18px; padding: 28px 22px; display: flex; flex-direction: column; gap: 16px;
+    }
+    h1 { margin: 0; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--mut); }
+    .status { font-size: 20px; font-weight: 700; color: var(--off); }
+    p { margin: 0; color: var(--mut); font-size: 14px; }
+    .btn {
+      display: block; width: 100%; padding: 14px 18px; border-radius: 12px; font-weight: 700;
+      font-size: 16px; text-decoration: none; border: none; cursor: pointer;
+    }
+    .btn-primary { background: var(--acc); color: #0b0f14; }
+    .btn-ghost { background: #1c2633; color: var(--fg); border: 1px solid #2b394b; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>PC Konsoll</h1>
+    <div class="status">Får ikke kontakt med PC-en</div>
+    <p>PC-en sover trolig, eller konsolltjenesten kjører ikke akkurat nå.</p>
+    <!--VEKK_BUTTON-->
+    <a class="btn btn-ghost" href="/">Prøv igjen</a>
+  </div>
+</body>
+</html>

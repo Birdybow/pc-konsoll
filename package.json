@@ -1,0 +1,22 @@
+{
+  "name": "remote-konsoll",
+  "version": "1.0.0",
+  "description": "Sikker mobil-PWA konsoll (ConPTY + xterm.js) over Tailscale Serve",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "pair": "node scripts/pair.js",
+    "attach": "node scripts/attach.js",
+    "devices": "node scripts/devices.js",
+    "revoke": "node scripts/devices.js --revoke-all",
+    "test": "node tests/test.js"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/xterm": "^5.5.0",
+    "node-pty": "^1.0.0",
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  }
+}
